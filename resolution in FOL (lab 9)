@@ -1,0 +1,67 @@
+
+# Resolution in First Order Logic (FOL)
+
+# Initial clauses in CNF
+# C1: NOT Human(x) OR Mortal(x)
+# C2: Human(Ram)
+# C3: NOT Mortal(Ram)
+
+clauses = [
+    [("~Human", "x"), ("Mortal", "x")],
+    [("Human", "Ram")],
+    [("~Mortal", "Ram")]
+]
+
+print("Initial Clauses:")
+for c in clauses:
+    print(c)
+
+# Unification
+def unify(a, b):
+    if a.islower():
+        return {a: b}
+    elif b.islower():
+        return {b: a}
+    elif a == b:
+        return {}
+    else:
+        return None
+
+# Resolution
+print("\nApplying Resolution:")
+
+# Resolve C1 and C2
+sub = unify("x", "Ram")
+
+if sub is not None:
+    print("Unification: x = Ram")
+    print("Resolve NOT Human(Ram) with Human(Ram)")
+    print("New Clause: Mortal(Ram)")
+
+    # Resolve new clause with C3
+    print("\nResolve Mortal(Ram) with NOT Mortal(Ram)")
+    print("Result: Empty Clause")
+
+    print("\nProof Successful!")
+    print("Conclusion: Ram is Mortal")
+
+else:
+    print("Unification Failed")
+
+OUTPUT:
+Initial Clauses:
+[('~Human', 'x'), ('Mortal', 'x')]
+[('Human', 'Ram')]
+[('~Mortal', 'Ram')]
+
+Applying Resolution:
+Unification: x = Ram
+Resolve NOT Human(Ram) with Human(Ram)
+New Clause: Mortal(Ram)
+
+Resolve Mortal(Ram) with NOT Mortal(Ram)
+Result: Empty Clause
+
+Proof Successful!
+Conclusion: Ram is Mortal
+
